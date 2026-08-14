@@ -1,26 +1,379 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  background: #f8f7ff;
+  color: #24213a;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  height: 75px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeaf7;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #6c4ce6;
+}
+
+.logo span {
+  margin-left: 5px;
+}
+
+.header nav {
+  display: flex;
+  gap: 30px;
+}
+
+.header nav a {
+  text-decoration: none;
+  color: #5c5870;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.header nav a:hover {
+  color: #6c4ce6;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+  min-height: 430px;
+  padding: 70px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    135deg,
+    #eee9ff,
+    #fdf1f8
+  );
+}
+
+.small-title {
+  color: #7657e8;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 55px;
+  line-height: 1.1;
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  display: block;
+  color: #7657e8;
+}
+
+.hero-text {
+  max-width: 550px;
+  color: #696579;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.explore-button {
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  background: #7657e8;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.explore-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px #7657e855;
+}
+
+.hero-book {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffffaa;
+  font-size: 110px;
+  box-shadow: 0 20px 50px #7657e822;
+}
+
+/* =========================
+   LIBRARY
+========================= */
+
+.library {
+  padding: 70px 8%;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 35px;
+  margin-top: 5px;
+}
+
+.section-heading > p {
+  color: #777286;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 18px 55px 18px 22px;
+  border: 2px solid #e6d9ff;
+  border-radius: 14px;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.search-box input:focus {
+  border-color: #9b6cff;
+}
+
+.clear-button {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: #f0e7ff;
+  color: #7048c8;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.clear-button:hover {
+  background: #dfceff;
+}
+
+/* =========================
+   BOOK GRID
+========================= */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* =========================
+   BOOK CARD
+========================= */
+
+.book-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px #33206612;
+  transition: 0.3s;
+  border: 1px solid #eeeaf7;
+}
+
+.book-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px #33206622;
+}
+
+.book-image {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #7657e8,
+    #c16be8
+  );
+  font-size: 70px;
+}
+
+.book-content {
+  padding: 22px;
+}
+
+.category {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eeeaff;
+  color: #7657e8;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.book-content h2 {
+  font-size: 20px;
+  margin: 15px 0 10px;
+}
+
+.author {
+  color: #777286;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.view-button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #f1efff;
+  color: #7657e8;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-button:hover {
+  background: #7657e8;
+  color: #ffffff;
+}
+
+.book-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.like-button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #fff0f4;
+  color: #e25578;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.like-button:hover {
+  background: #ffe0e9;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  text-align: center;
+  padding: 45px 20px;
+  background: #24213a;
+  color: #ffffff;
+}
+
+.footer h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.footer p {
+  color: #bcb8cc;
+  margin-top: 8px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+  .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    padding: 0 5%;
+  }
+
+  .header nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 50px 7%;
+    text-align: center;
+  }
+
+  .hero-book {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-text {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 10px;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
 }
